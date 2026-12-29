@@ -994,6 +994,10 @@ body.dark .pw-root,
 	#tabmenu.pw-passwall-nav > ul.tabs {
 		min-width: 0;
 		max-width: 100%;
+		min-height: 36px;
+		align-items: center;
+		margin: 0;
+		padding: 0;
 		overscroll-behavior-inline: contain;
 		-webkit-overflow-scrolling: touch;
 	}
@@ -1009,6 +1013,7 @@ body.dark .pw-root,
 		font: inherit;
 		font-size: 1.5rem;
 		line-height: 1;
+		box-shadow: none;
 		cursor: pointer;
 	}
 
