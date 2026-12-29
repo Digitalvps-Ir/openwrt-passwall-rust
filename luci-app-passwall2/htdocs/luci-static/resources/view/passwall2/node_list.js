@@ -163,7 +163,7 @@ return view.extend({
 			E('style', {}, [this.css()]),
 			pw.pageHeader(_('Node List'), E('span', {}, [_('Nodes') + ': ', E('b', {}, [String(this.nodes.length)])]), [
 				this.btn(_('Add'), 'add', 'handleAdd', 'add'),
-				this.btn(_('Add the node via the link'), 'link', 'handleAddLink', 'apply'),
+				this.btn(_('Add via link'), 'link', 'handleAddLink', 'apply', _('Add the node via the link')),
 				this.saveBtn
 			]),
 			this.renderOptions(),
@@ -201,6 +201,8 @@ return view.extend({
 	css: function() {
 		return [
 			'.pw-nl .pw-nl-toolbar{display:flex;flex-wrap:wrap;gap:.4em;align-items:center;margin-bottom:.8em}',
+			'.pw-nl .pw-header-actions{flex-wrap:nowrap;align-items:center;gap:6px}',
+			'.pw-nl .pw-header-actions .btn{min-width:0;min-height:36px;padding:7px 10px;gap:4px;font-size:.82rem;line-height:1.2;white-space:nowrap;box-shadow:none}',
 			'.pw-nl .pw-nl-sep{flex:0 0 1px;align-self:stretch;background:var(--pw-border,#ccc);margin:0 .2em}',
 			'.pw-nl .pw-nl-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:.6em 1.2em;align-items:end}',
 			'.pw-nl .pw-nl-opts label.pw-nl-optlabel{display:block;font-size:90%;opacity:.8;margin-bottom:.25em}',
@@ -252,6 +254,10 @@ return view.extend({
 			'.pw-nl .pw-nl-actions{justify-content:flex-start}',
 			'}',
 			'@media (max-width:480px){',
+			'.pw-nl .pw-header{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}',
+			'.pw-nl .pw-header-actions{display:grid;grid-template-columns:auto minmax(0,1fr) auto;width:100%;gap:5px}',
+			'.pw-nl .pw-header-actions .btn{width:100%;padding:7px 6px;justify-content:center;font-size:12px}',
+			'.pw-nl .pw-header-actions .pw-icon{width:14px;height:14px}',
 			'.pw-nl .pw-nl-toolbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4em}',
 			'.pw-nl .pw-nl-toolbar .btn{min-width:0;width:100%;min-height:40px;justify-content:center;white-space:normal;line-height:1.2;text-align:center}',
 			'.pw-nl .pw-nl-sep{grid-column:1/-1;width:100%;height:1px;margin:0}',
