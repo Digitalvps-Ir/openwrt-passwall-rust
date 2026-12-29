@@ -169,6 +169,14 @@ return view.extend({
 			'readonly': 'readonly',
 			'spellcheck': 'false'
 		});
+		var wrapBox = E('input', { 'type': 'checkbox', 'id': 'pw-log-wrap' });
+		wrapBox.checked = window.matchMedia('(max-width: 720px)').matches;
+		function updateWrap() {
+			textarea.wrap = wrapBox.checked ? 'soft' : 'off';
+			textarea.classList.toggle('pw-log-wrapped', wrapBox.checked);
+		}
+		wrapBox.addEventListener('change', updateWrap);
+		updateWrap();
 
 		var status = E('span', { 'class': 'pw-log-status', 'style': 'margin-left:.5em;opacity:.8' });
 
@@ -285,6 +293,7 @@ return view.extend({
 					clearBtn,
 					refreshBtn,
 					E('label', { 'for': 'pw-log-auto', 'style': 'display:inline-flex;align-items:center;gap:.3em' }, [autoBox, _('Auto refresh')]),
+					E('label', { 'for': 'pw-log-wrap', 'style': 'display:inline-flex;align-items:center;gap:.3em' }, [wrapBox, _('Wrap lines')]),
 					status
 				]),
 				textarea

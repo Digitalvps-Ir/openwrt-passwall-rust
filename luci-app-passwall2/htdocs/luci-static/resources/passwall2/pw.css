@@ -7,6 +7,8 @@
  */
 
 .pw-root {
+	min-width: 0;
+	max-width: 100%;
 	--pw-accent: #5e72e4;
 	--pw-accent-soft: rgba(94, 114, 228, .14);
 	--pw-ok: #2dce89;
@@ -246,7 +248,7 @@ body.dark .pw-root,
 
 .pw-root .pw-status-grid {
 	display: grid;
-	grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr));
 	gap: 12px;
 }
 
@@ -398,6 +400,8 @@ body.dark .pw-root,
 
 .pw-root .cbi-section {
 	margin: 0 0 var(--pw-gap);
+	min-width: 0;
+	max-width: 100%;
 	padding: 16px 18px;
 	border: 1px solid var(--pw-border);
 	border-radius: var(--pw-radius);
@@ -513,12 +517,15 @@ body.dark .pw-root,
 
 /* tables */
 .pw-root .table.cbi-section-table {
+	display: block;
 	width: 100%;
 	border-collapse: separate;
 	border-spacing: 0;
 	border: 1px solid var(--pw-border);
 	border-radius: var(--pw-radius-sm);
-	overflow: hidden;
+	overflow-x: auto;
+	overscroll-behavior-inline: contain;
+	-webkit-overflow-scrolling: touch;
 }
 
 .pw-root .table.cbi-section-table .tr.cbi-section-table-titles .th,
@@ -963,6 +970,11 @@ body.dark .pw-root,
 	white-space: pre;
 }
 
+.pw-root textarea.pw-log-wrapped {
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+
 .modal.pw-log-modal {
 	max-width: min(1100px, 96vw);
 	width: 96vw;
@@ -972,6 +984,44 @@ body.dark .pw-root,
 
 
 @media screen and (max-width: 720px) {
+	#tabmenu.pw-passwall-nav {
+		display: grid;
+		grid-template-columns: 32px minmax(0, 1fr) 32px;
+		align-items: center;
+		gap: 4px;
+	}
+
+	#tabmenu.pw-passwall-nav > ul.tabs {
+		min-width: 0;
+		max-width: 100%;
+		overscroll-behavior-inline: contain;
+		-webkit-overflow-scrolling: touch;
+	}
+
+	#tabmenu.pw-passwall-nav > .pw-nav-arrow {
+		width: 32px;
+		height: 36px;
+		padding: 0;
+		border: 1px solid rgba(127, 127, 127, .22);
+		border-radius: 8px;
+		background: rgba(127, 127, 127, .08);
+		color: inherit;
+		font: inherit;
+		font-size: 1.5rem;
+		line-height: 1;
+		cursor: pointer;
+	}
+
+	#tabmenu.pw-passwall-nav > .pw-nav-arrow:disabled {
+		opacity: .32;
+		cursor: default;
+	}
+
+	#tabmenu.pw-passwall-nav > .pw-nav-arrow:focus-visible {
+		outline: 2px solid #5e72e4;
+		outline-offset: 2px;
+	}
+
 	.pw-root .pw-card-body,
 	.pw-root .cbi-section {
 		padding: 12px;
@@ -1007,8 +1057,48 @@ body.dark .pw-root,
 	}
 }
 
+@media screen and (min-width: 721px) {
+	#tabmenu.pw-passwall-nav > .pw-nav-arrow {
+		display: none;
+	}
+}
+
 @media screen and (max-width: 480px) {
+	#maincontent.pw-passwall-page .cbi-page-actions {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto auto;
+		align-items: center;
+		gap: 6px;
+		padding: 8px;
+	}
+
+	#maincontent.pw-passwall-page .cbi-page-actions > .cbi-dropdown {
+		width: 100%;
+		min-width: 0;
+		margin: 0;
+	}
+
+	#maincontent.pw-passwall-page .cbi-page-actions > .cbi-button {
+		min-width: 0;
+		margin: 0;
+		padding-inline: 8px;
+	}
+
 	.pw-root .pw-status-grid {
 		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.pw-root .pw-sites-row {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+
+	.pw-root .pw-sites-row > input:first-child,
+	.pw-root .pw-sites-row .pw-sites-url {
+		grid-column: 1 / -1;
+		grid-row: auto;
+	}
+
+	.pw-root .pw-sites-row > button {
+		min-width: 0;
 	}
 }

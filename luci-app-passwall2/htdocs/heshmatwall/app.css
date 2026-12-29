@@ -644,3 +644,9 @@ pre.log {
 @media (min-width: 840px) {
 	.content.grid { display: grid; grid-template-columns: 1fr 1fr; align-content: start; }
 }
+
+@media (max-width: 360px) {
+	.topbar { gap: 2px; padding-right: 2px; padding-left: 2px; }
+	.topbar .icon-btn { width: 40px; height: 44px; }
+	.topbar .title { margin: 0 2px; font-size: 18px; }
+}

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PassWall 2 responsive fixture</title>
+<link rel="stylesheet" href="../luci-app-passwall2/htdocs/luci-static/resources/passwall2/pw.css">
+<style>
+body { margin: 0; padding: 16px; font: 14px/1.5 system-ui, sans-serif; color: #202432; background: #f5f7fb; }
+main { max-width: 1200px; margin: auto; }
+.table { display: table; }
+.tr { display: table-row; }
+.th, .td { display: table-cell; }
+.cbi-input-text, .cbi-input-select { padding: 7px; border: 1px solid #adb4c3; border-radius: 6px; }
+.cbi-button { padding: 7px 10px; }
+.pw-np-panel { background: white; color: #202432; }
+</style>
+<main class="pw-root">
+  <header class="pw-header">
+    <div><h1 class="pw-header-title">PassWall 2</h1><div class="pw-header-sub">Basic Settings and status</div></div>
+    <div class="pw-header-actions"><button class="pw-btn">Save & Apply</button><button class="pw-btn">Restart</button><button class="pw-btn">Update rules</button></div>
+  </header>
+  <section class="pw-card"><div class="pw-card-body"><div class="pw-status-grid">
+    <div class="pw-tile"><div class="pw-tile-icon">●</div><div class="pw-tile-text"><div class="pw-tile-title">Service</div>Disabled</div></div>
+    <div class="pw-tile"><div class="pw-tile-icon">↗</div><div class="pw-tile-text"><div class="pw-tile-title">Google</div>Pending</div></div>
+    <div class="pw-tile"><div class="pw-tile-icon">↗</div><div class="pw-tile-text"><div class="pw-tile-title">GitHub</div>Pending</div></div>
+  </div></div></section>
+  <section class="cbi-section cbi-tblsection">
+    <h3>Node List</h3>
+    <div class="table cbi-section-table">
+      <div class="tr cbi-section-table-titles"><div class="th">Select</div><div class="th">Remarks</div><div class="th">Type</div><div class="th">Address</div><div class="th">Latency</div><div class="th">Actions</div></div>
+      <div class="tr cbi-section-table-row"><div class="td"><input type="checkbox" aria-label="Select node"></div><div class="td">A long named connection</div><div class="td">VLESS</div><div class="td">example-long-address.example.net:443</div><div class="td">120 ms</div><div class="td"><button>Edit</button> <button>Delete</button></div></div>
+    </div>
+    <div class="cbi-section-create"><button>Add node</button></div>
+  </section>
+  <section class="cbi-section"><h3>Check sites</h3><div class="pw-sites-row"><input class="cbi-input-text" placeholder="Name"><input class="cbi-input-text pw-sites-url" placeholder="https://example.com/generate_204"><button class="cbi-button" title="Move up">↑</button><button class="cbi-button" title="Move down">↓</button><button class="cbi-button" title="Delete">✕</button></div></section>
+  <section class="cbi-section"><h3>Shunt rules</h3><div class="pw-shunt-wrap cbi-tblsection"><table class="table cbi-section-table pw-shunt-table"><thead><tr class="tr cbi-section-table-titles"><th class="th">Rule</th><th class="th">Node</th><th class="th">FakeDNS</th><th class="th">Preproxy</th></tr></thead><tbody><tr class="tr cbi-section-table-row"><td class="td">Streaming services</td><td class="td"><button class="cbi-input-select pw-np-toggle">Choose a node</button></td><td class="td"><input type="checkbox" aria-label="FakeDNS"></td><td class="td"><button class="cbi-input-select pw-np-toggle">Choose a preproxy</button></td></tr></tbody></table></div></section>
+</main>

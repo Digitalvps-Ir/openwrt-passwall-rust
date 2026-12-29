@@ -148,8 +148,84 @@ function url(...parts) {
 }
 
 let cssLoaded = false;
+let navObserver = null;
+let navCleanup = null;
+let navFrame = 0;
+
+function enhancePasswallNav() {
+	const main = document.querySelector('#maincontent');
+	const nav = main && main.querySelector('#tabmenu');
+	const active = !!(main && main.querySelector('.pw-root') &&
+		window.location.pathname.indexOf('/admin/services/passwall2') >= 0);
+
+	if (!active || !nav) {
+		if (main)
+			main.classList.remove('pw-passwall-page');
+		if (navCleanup) {
+			navCleanup();
+			navCleanup = null;
+		}
+		return;
+	}
+	main.classList.add('pw-passwall-page');
+	if (nav.classList.contains('pw-passwall-nav'))
+		return;
+	if (navCleanup)
+		navCleanup();
+
+	const tabs = nav.querySelector('ul.tabs');
+	if (!tabs)
+		return;
+	const makeArrow = (label, glyph, direction) => {
+		const button = E('button', {
+			'class': 'pw-nav-arrow', 'type': 'button',
+			'aria-label': label, 'title': label
+		}, [ glyph ]);
+		button.addEventListener('click', () => {
+			tabs.scrollBy({ left: direction * Math.max(160, tabs.clientWidth * .75),
+				behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+		});
+		return button;
+	};
+	const previous = makeArrow(_('Previous tab'), '‹', -1);
+	const next = makeArrow(_('Next tab'), '›', 1);
+	const update = () => {
+		const max = Math.max(0, tabs.scrollWidth - tabs.clientWidth);
+		previous.disabled = max < 2 || tabs.scrollLeft <= 1;
+		next.disabled = max < 2 || tabs.scrollLeft >= max - 1;
+	};
+	nav.insertBefore(previous, tabs);
+	nav.appendChild(next);
+	nav.classList.add('pw-passwall-nav');
+	tabs.addEventListener('scroll', update, { passive: true });
+	window.addEventListener('resize', update, { passive: true });
+	update();
+	navCleanup = () => {
+		tabs.removeEventListener('scroll', update);
+		window.removeEventListener('resize', update);
+		previous.remove();
+		next.remove();
+		nav.classList.remove('pw-passwall-nav');
+	};
+}
+
+function schedulePasswallNav() {
+	if (!navObserver && document.body) {
+		navObserver = new MutationObserver(() => {
+			if (navFrame)
+				return;
+			navFrame = window.requestAnimationFrame(() => {
+				navFrame = 0;
+				enhancePasswallNav();
+			});
+		});
+		navObserver.observe(document.body, { childList: true, subtree: true });
+	}
+	window.setTimeout(enhancePasswallNav, 0);
+}
 
 function loadCSS() {
+	schedulePasswallNav();
 	if (cssLoaded || document.querySelector('link[data-pw-css]')) {
 		cssLoaded = true;
 		return;
@@ -1030,7 +1106,7 @@ const NodePicker = ui.AbstractElement.extend({
 		const r = this.toggleEl.getBoundingClientRect();
 		const vh = window.innerHeight, vw = window.innerWidth;
 		const maxH = Math.min(vh * 0.5, 550);
-		const width = Math.max(r.width, this.mode === 'custom' ? 240 : 200);
+		const width = Math.min(Math.max(0, vw - 16), Math.max(r.width, this.mode === 'custom' ? 240 : 200));
 		this.panel.style.minWidth = width + 'px';
 		this.panel.style.maxWidth = Math.max(width, Math.min(vw - 16, 560)) + 'px';
 		this.listEl.style.maxHeight = (maxH - 60) + 'px';
