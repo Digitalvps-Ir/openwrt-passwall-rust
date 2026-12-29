@@ -1040,9 +1040,13 @@ body.dark .pw-root,
 @media screen and (max-width: 720px) {
 	#tabmenu.pw-passwall-nav {
 		display: grid;
-		grid-template-columns: 32px minmax(0, 1fr) 32px;
+		grid-template-columns: 34px minmax(0, 1fr) 34px;
 		align-items: center;
-		gap: 4px;
+		gap: 3px;
+		padding: 3px;
+		border: 1px solid rgba(127, 127, 127, .16);
+		border-radius: 12px;
+		background: rgba(127, 127, 127, .045);
 	}
 
 	#tabmenu.pw-passwall-nav > ul.tabs {
@@ -1052,27 +1056,40 @@ body.dark .pw-root,
 		align-items: center;
 		margin: 0;
 		padding: 0;
+		border: 0;
 		overscroll-behavior-inline: contain;
 		-webkit-overflow-scrolling: touch;
 	}
 
 	#tabmenu.pw-passwall-nav > .pw-nav-arrow {
-		width: 32px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 34px;
 		height: 36px;
 		padding: 0;
-		border: 1px solid rgba(127, 127, 127, .22);
-		border-radius: 8px;
-		background: rgba(127, 127, 127, .08);
+		border: 0;
+		border-radius: 9px;
+		background: rgba(94, 114, 228, .13);
 		color: inherit;
-		font: inherit;
-		font-size: 1.5rem;
-		line-height: 1;
 		box-shadow: none;
 		cursor: pointer;
 	}
 
+	#tabmenu.pw-passwall-nav .pw-nav-chevron {
+		display: block;
+		width: 9px;
+		height: 9px;
+		border-top: 2px solid currentColor;
+		border-right: 2px solid currentColor;
+	}
+
+	#tabmenu.pw-passwall-nav .pw-nav-prev .pw-nav-chevron { transform: rotate(-135deg); }
+	#tabmenu.pw-passwall-nav .pw-nav-next .pw-nav-chevron { transform: rotate(45deg); }
+
 	#tabmenu.pw-passwall-nav > .pw-nav-arrow:disabled {
-		opacity: .32;
+		background: transparent;
+		opacity: .55;
 		cursor: default;
 	}
 

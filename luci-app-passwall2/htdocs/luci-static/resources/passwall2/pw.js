@@ -176,19 +176,20 @@ function enhancePasswallNav() {
 	const tabs = nav.querySelector('ul.tabs');
 	if (!tabs)
 		return;
-	const makeArrow = (label, glyph, direction) => {
+	const makeArrow = (label, direction) => {
 		const button = E('button', {
-			'class': 'pw-nav-arrow', 'type': 'button',
+			'class': 'pw-nav-arrow ' + (direction < 0 ? 'pw-nav-prev' : 'pw-nav-next'),
+			'type': 'button',
 			'aria-label': label, 'title': label
-		}, [ glyph ]);
+		}, [ E('span', { 'class': 'pw-nav-chevron', 'aria-hidden': 'true' }) ]);
 		button.addEventListener('click', () => {
 			tabs.scrollBy({ left: direction * Math.max(160, tabs.clientWidth * .75),
 				behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
 		});
 		return button;
 	};
-	const previous = makeArrow(_('Previous tab'), '‹', -1);
-	const next = makeArrow(_('Next tab'), '›', 1);
+	const previous = makeArrow(_('Previous tab'), -1);
+	const next = makeArrow(_('Next tab'), 1);
 	const update = () => {
 		const max = Math.max(0, tabs.scrollWidth - tabs.clientWidth);
 		previous.disabled = max < 2 || tabs.scrollLeft <= 1;
@@ -200,6 +201,16 @@ function enhancePasswallNav() {
 	tabs.addEventListener('scroll', update, { passive: true });
 	window.addEventListener('resize', update, { passive: true });
 	update();
+	window.requestAnimationFrame(() => {
+		const current = tabs.querySelector('li.active');
+		if (current && tabs.isConnected) {
+			const viewport = tabs.getBoundingClientRect();
+			const selected = current.getBoundingClientRect();
+			tabs.scrollLeft += selected.left - viewport.left -
+				(viewport.width - selected.width) / 2;
+			update();
+		}
+	});
 	navCleanup = () => {
 		tabs.removeEventListener('scroll', update);
 		window.removeEventListener('resize', update);
