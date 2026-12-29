@@ -406,7 +406,7 @@ function createUpdater() {
 			'id': '_' + app + '-force_btn',
 			'style': 'display:none'
 		}, T.forceUpdate);
-		var detail = E('span', { 'class': 'app-update-detail', 'id': checkBtn.id + '-detail' });
+		var detail = E('span', { 'class': 'app-update-detail', 'id': checkBtn.id + '-detail', 'aria-live': 'polite' });
 
 		checkBtn.addEventListener('click', function(ev) { ev.preventDefault(); onBtnClick(checkBtn, app); });
 		forceBtn.addEventListener('click', function(ev) { ev.preventDefault(); doUpdate(forceBtn, app); });
@@ -416,14 +416,13 @@ function createUpdater() {
 		st.forceBtn[app] = forceBtn;
 		st.detail[app] = detail;
 
-		return E('div', { 'class': 'cbi-value pw-app-row' }, [
-			E('label', { 'class': 'cbi-value-title' }, [
-				title,
-				E('span', { 'class': 'app-version-sub' }, versionEl)
+		return E('div', { 'class': 'pw-app-row' }, [
+			E('div', { 'class': 'pw-app-info' }, [
+				E('span', { 'class': 'pw-app-name' }, [ title ]),
+				E('span', { 'class': 'app-version-sub' }, [ _('Version') + ' ', versionEl ])
 			]),
-			E('div', { 'class': 'cbi-value-field' }, [
-				E('div', { 'class': 'app-update-actions' }, [ checkBtn, forceBtn, detail ])
-			])
+			E('div', { 'class': 'app-update-actions' }, [ checkBtn, forceBtn ]),
+			detail
 		]);
 	}
 
@@ -444,22 +443,27 @@ function createUpdater() {
 		render: function() {
 			var rows = [];
 			var selfVer = E('span', { 'class': 'com_version', 'key': APPNAME });
-			rows.push(makeRow(APPNAME, 'Passwall2 ' + _('Version'), selfVer));
+			rows.push(makeRow(APPNAME, 'Passwall2', selfVer));
 			fillVersion(selfVer, APPNAME);
 
 			COM_ORDER.forEach(function(k) {
 				var verEl = E('span', { 'class': 'com_version', 'key': k }, _('Null'));
-				rows.push(makeRow(k, COM[k].name + ' ' + _('Version'), verEl));
+				rows.push(makeRow(k, COM[k].name, verEl));
 				fillVersion(verEl, k);
 			});
 
 			return E('div', { 'id': 'app_version', 'class': 'pw-app-versions' }, [
 				E('style', {}, [
-					'#app_version > .cbi-value{display:flex;flex-wrap:wrap;align-items:center;margin-top:0;margin-bottom:0;padding-top:.25rem;padding-bottom:.25rem}',
-					'#app_version > .cbi-value > .cbi-value-title{padding-top:0;padding-bottom:0;line-height:1.2}',
-					'#app_version .app-version-sub{display:block;font-size:.85em;font-weight:normal;opacity:.7}',
-					'#app_version .app-update-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}',
-					'#app_version .app-update-actions > span{min-width:0;overflow-wrap:anywhere}'
+					'#app_version{display:grid;gap:8px;width:100%;max-width:560px;margin-inline:auto}',
+					'#app_version .pw-app-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 12px;min-width:0;padding:11px 14px;border:1px solid var(--pw-border);border-radius:var(--pw-radius-sm);background:var(--pw-surface)}',
+					'#app_version .pw-app-info{min-width:0;line-height:1.3}',
+					'#app_version .pw-app-name{display:block;font-size:.92rem;font-weight:600;overflow-wrap:anywhere}',
+					'#app_version .app-version-sub{display:block;margin-top:2px;color:var(--pw-muted);font-size:.82rem;font-weight:400;overflow-wrap:anywhere}',
+					'#app_version .app-update-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:6px;min-width:0}',
+					'#app_version .app-update-actions button{min-width:0;max-width:100%;min-height:36px;padding:7px 10px;border-radius:8px;box-shadow:none;white-space:normal;line-height:1.2;text-align:center}',
+					'#app_version .app-update-detail{grid-column:1/-1;min-width:0;font-size:.82rem;overflow-wrap:anywhere}',
+					'#app_version .app-update-detail:empty{display:none}',
+					'@media(max-width:600px){#app_version .pw-app-row{grid-template-columns:minmax(0,1fr) minmax(94px,40%);gap:4px 8px;padding:10px}#app_version .app-update-actions{flex-direction:column;align-items:stretch}#app_version .app-update-actions button{width:100%;padding:7px 5px;font-size:.78rem}}'
 				].join('\n'))
 			].concat(rows));
 		}
