@@ -70,35 +70,45 @@ return view.extend({
 
 	renderAccess(info) {
 		const enabled = uci.get(CONF, SEC, 'enabled') === '1';
+		const passwordLabel = info.has_password ? _('Change password') : _('Set password');
+		const signOutLabel = _('Sign out all devices');
 		const status = E('div', { 'class': 'pw-info-strip', 'style': 'margin-top:0' }, [
 			E('span', {}, [ _('Password') + ': ', pw.badge(info.has_password ? _('Set') : _('Not set'), info.has_password ? 'ok' : 'err') ]),
 			E('span', {}, [ _('Signed-in devices') + ': ', E('b', {}, [ String(info.sessions || 0) ]) ])
 		]);
-		const actions = E('div', { 'style': 'display:flex;flex-wrap:wrap;gap:.5em;margin-top:.8em' }, [
-			E('button', { 'class': 'btn cbi-button cbi-button-apply', 'click': () => this.passwordDialog(info) }, [ info.has_password ? _('Change password') : _('Set password') ]),
+		const actions = E('div', { 'class': 'pw-hw-actions' }, [
+			E('button', { 'class': 'btn cbi-button cbi-button-apply', 'aria-label': passwordLabel, 'title': passwordLabel,
+				'click': () => this.passwordDialog(info) }, [
+				E('span', { 'class': 'pw-hw-action-long' }, [ passwordLabel ]),
+				E('span', { 'class': 'pw-hw-action-short', 'aria-hidden': 'true' }, [ _('Password') ])
+			]),
 			E('button', { 'class': 'btn cbi-button', 'disabled': info.has_password ? null : '', 'click': () =>
 				pw.confirm(_('New link'), _('The current link stops working and every device is signed out. Continue?')).then((ok) => {
 					if (ok) return pw.call('heshmatwall_regen_link').then(() => window.location.reload());
 				}) }, [ _('New link') ]),
-			E('button', { 'class': 'btn cbi-button cbi-button-remove', 'disabled': info.sessions ? null : '', 'click': () =>
-				pw.call('heshmatwall_logout_all').then(() => window.location.reload()) }, [ _('Sign out all devices') ])
+			E('button', { 'class': 'btn cbi-button cbi-button-remove', 'disabled': info.sessions ? null : '',
+				'aria-label': signOutLabel, 'title': signOutLabel,
+				'click': () => pw.call('heshmatwall_logout_all').then(() => window.location.reload()) }, [
+				E('span', { 'class': 'pw-hw-action-long' }, [ signOutLabel ]),
+				E('span', { 'class': 'pw-hw-action-short', 'aria-hidden': 'true' }, [ _('Sign out') ])
+			])
 		]);
 
-		const linkBox = E('div', { 'style': 'margin-top:1em' });
+		const linkBox = E('div', { 'class': 'pw-hw-link-box' });
 		if (!info.has_password || !info.link_key) {
 			linkBox.appendChild(E('p', { 'class': 'pw-text-err' }, [ _('Set a password first; the link is created with it.') ]));
 		}
 		else {
 			const link = appLink(info.link_key);
-			const status2 = E('span', { 'class': 'pw-text-ok', 'style': 'margin-left:.5em' });
+			const status2 = E('span', { 'class': 'pw-text-ok pw-hw-copy-status', 'aria-live': 'polite' });
 			const qr = E('div', { 'style': 'margin-top:.8em' });
 			try { qr.innerHTML = sl.qrSVG(link, 200); } catch (e) {}
 			linkBox.appendChild(E('div', {}, [
 				E('label', { 'style': 'display:block;font-weight:600;margin-bottom:.3em' }, [ _('App link') ]),
-				E('div', { 'style': 'display:flex;flex-wrap:wrap;gap:.5em;align-items:center' }, [
-					E('code', { 'style': 'word-break:break-all;flex:1 1 20em' }, [ link ]),
-					E('button', { 'class': 'btn cbi-button', 'click': () => copyText(link).then((ok) => { status2.textContent = ok ? _('Copied') : _('Copy failed'); }) }, [ _('Copy') ]),
-					E('a', { 'class': 'btn cbi-button', 'href': link, 'target': '_blank', 'rel': 'noopener' }, [ _('Open') ]),
+				E('div', { 'class': 'pw-hw-link-row' }, [
+					E('code', { 'class': 'pw-hw-link-code' }, [ link ]),
+					E('button', { 'class': 'btn cbi-button pw-hw-link-button', 'click': () => copyText(link).then((ok) => { status2.textContent = ok ? _('Copied') : _('Copy failed'); }) }, [ _('Copy') ]),
+					E('a', { 'class': 'btn cbi-button pw-hw-link-button', 'href': link, 'target': '_blank', 'rel': 'noopener' }, [ _('Open') ]),
 					status2
 				]),
 				enabled ? '' : E('p', { 'class': 'pw-text-err' }, [ _('The app is disabled: enable it below and Save & Apply.') ]),
@@ -108,7 +118,9 @@ return view.extend({
 				])
 			]));
 		}
-		return pw.card(_('Access'), status, actions, linkBox);
+		const card = pw.card(_('Access'), status, actions, linkBox);
+		card.classList.add('pw-hw-access');
+		return card;
 	},
 
 	render(data) {

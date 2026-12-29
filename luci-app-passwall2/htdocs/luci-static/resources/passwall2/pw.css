@@ -980,6 +980,60 @@ body.dark .pw-root,
 	width: 96vw;
 }
 
+/* HeshmatWall access controls */
+.pw-root .pw-hw-actions {
+	display: flex;
+	flex-wrap: nowrap;
+	align-items: center;
+	gap: 8px;
+	margin-top: 12px;
+}
+
+.pw-root .pw-hw-actions .btn {
+	min-width: 0;
+	min-height: 36px;
+	padding: 7px 10px;
+	border-radius: 8px;
+	line-height: 1.2;
+	white-space: nowrap;
+	box-shadow: none;
+}
+
+.pw-root .pw-hw-action-short { display: none; }
+.pw-root .pw-hw-link-box { margin-top: 16px; }
+
+.pw-root .pw-hw-link-row {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto auto;
+	align-items: center;
+	gap: 8px;
+	max-width: 760px;
+}
+
+.pw-root .pw-hw-link-code {
+	min-width: 0;
+	max-width: 100%;
+	line-height: 1.4;
+	overflow-wrap: anywhere;
+	word-break: break-all;
+}
+
+.pw-root .pw-hw-link-button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 36px;
+	padding: 7px 12px;
+	border-radius: 8px;
+	line-height: 1.2;
+	white-space: nowrap;
+	text-decoration: none;
+	box-shadow: none;
+}
+
+.pw-root .pw-hw-copy-status { grid-column: 1 / -1; }
+.pw-root .pw-hw-copy-status:empty { display: none; }
+
 /* ------------------------------------------------------------------ responsive */
 
 
@@ -1069,6 +1123,31 @@ body.dark .pw-root,
 }
 
 @media screen and (max-width: 480px) {
+	.pw-root .pw-hw-actions {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 4px;
+	}
+
+	.pw-root .pw-hw-actions .btn {
+		width: 100%;
+		padding: 6px 4px;
+		justify-content: center;
+		font-size: clamp(11px, 3vw, 12px);
+		text-align: center;
+	}
+
+	.pw-root .pw-hw-action-long { display: none; }
+	.pw-root .pw-hw-action-short { display: inline; }
+
+	.pw-root .pw-hw-link-row {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		max-width: 100%;
+	}
+
+	.pw-root .pw-hw-link-code { grid-column: 1 / -1; }
+	.pw-root .pw-hw-link-button { width: 100%; }
+
 	#maincontent.pw-passwall-page .cbi-page-actions {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr) auto auto;
